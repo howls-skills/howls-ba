@@ -1,17 +1,18 @@
 {
   "name": "howls-ba",
-  "version": "1.0.0",
-  "description": "Bộ skill phân tích nghiệp vụ (BA) dùng chung mọi dự án, mọi tech stack: biến yêu cầu thành spec ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface: endpoint / màn hình / CLI / event, acceptance criteria, câu hỏi mở) và sinh tài liệu test case từ spec kèm audit độ phủ; lưu dưới .howl/ba/.",
+  "version": "2.0.0",
+  "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR; lưu dưới .howl/ba/.",
   "author": {
     "name": "Howl"
   },
   "keywords": [
     "business-analysis",
-    "spec",
+    "srs",
     "requirements",
     "acceptance-criteria",
-    "test-case",
-    "coverage",
+    "design",
+    "architecture",
+    "adr",
     "vietnamese"
   ]
 }

@@ -6,9 +6,9 @@ created: YYYY-MM-DD
 status: draft          # draft | approved | in-progress | done
 ---
 
-# Spec: `<slug>`
+# SRS: `<slug>`
 
-> Persisted to `.howl/ba/specs/<slug>.md` after approval. Body ≤ 1 page (Fields table excluded).
+> Persisted to `.howl/ba/srs/<slug>.md` after approval. Body ≤ 1 page (Fields table excluded).
 > Delete sections that do not apply and every `>` guidance line once filled in.
 
 ## 1. Intent
@@ -39,7 +39,7 @@ sentences of context: what manual process or current behaviour it replaces.
 
 ## 4. Lifecycle & states
 
-> Each aggregate has its own enum; values from `ba-spec/references/status-vocabulary.md`.
+> Each aggregate has its own enum; values from `ba-srs/references/status-vocabulary.md`.
 
 ```text
 <Entity> : DRAFT -> PENDING_APPROVAL -> RETURNED / APPROVED
@@ -95,7 +95,7 @@ data, `version`.
 
 ## 10. Acceptance
 
-> ≤ 8 rows, each testable; `ba-test-cases` maps every row to ≥ 1 case.
+> ≤ 8 rows, each testable; `tester-testcase` (howls-tester) maps every row to ≥ 1 case.
 
 | # | Given | When | Then |
 | --- | --- | --- | --- |

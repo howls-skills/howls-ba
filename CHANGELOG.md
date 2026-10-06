@@ -2,6 +2,29 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.0.0] - 2026-10-07
+
+### Changed
+
+- Đổi tên skill theo vai (`<vai>-<chức năng>`):
+
+  | Cũ | Mới |
+  |---|---|
+  | `ba-spec` | `ba-srs` |
+  | `dev-architecture` (howls-dev) | `ba-design` |
+
+- `ba-srs` có 2 lệnh: `read <file>` đọc hiểu SRS / PRD có sẵn (trích nguyên văn, chỗ thiếu thành câu hỏi mở), `write <yêu cầu>` viết SRS từ yêu cầu; output chuyển từ `.howl/ba/specs/<slug>.md` sang `.howl/ba/srs/<slug>.md`, template đổi thành `SRS.template.md`.
+- Bước tiếp theo trỏ sang tên mới: `ba-design` → Gate 1 (`pm-orchestrate`) → `dev-implement`, `tester-testcase`.
+- Mỗi skill đọc trước override dự án `.claude/skills/<skill>-x-*/SKILL.md` nếu có; luật trong override thắng.
+
+### Added
+
+- Skill `ba-design` (chuyển từ `dev-architecture` của howls-dev, nay BA sở hữu): tài liệu thiết kế `.howl/ba/design/<slug>.md` (bố cục + cây thư mục, phân tầng, data model bảng/cột/khoá có nguồn từ SRS, bảng API + mã lỗi, chuỗi kiểm tra sau deploy) theo `DESIGN.template.md`; ADR chuyển sang `.howl/ba/adr/NNNN-<slug>.md`. Dev chỉ đọc, không sửa.
+
+### Removed
+
+- Skill `ba-test-cases` (lệnh `cases`, `audit`, output `.howl/ba/test-cases/`): test case từ SRS và audit độ phủ chuyển sang `tester-testcase` của howls-tester.
+
 ## [1.0.0] - 2026-10-06
 
 ### Added

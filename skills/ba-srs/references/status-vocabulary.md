@@ -44,8 +44,8 @@ Text contrast ≥ 4.5:1 on the chip background, in every theme the project ships
 
 ## Extending for a feature
 
-1. Add the state to the spec's lifecycle diagram and a row to its Transitions table; its label goes in the
-   project's string files, its color role in the spec.
+1. Add the state to the SRS's lifecycle diagram and a row to its Transitions table; its label goes in the
+   project's string files, its color role in the SRS.
 2. Reuse an existing value when the meaning matches; add a value only for a genuinely different status.
 3. A status shared by several features → update the table above, don't duplicate it.
 4. Never change the meaning of a released value; add a new value and migrate data.

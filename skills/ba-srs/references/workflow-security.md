@@ -1,7 +1,7 @@
-# Workflow, roles and capabilities (spec level)
+# Workflow, roles and capabilities (SRS level)
 
 Lock down the state machine, roles and audit **before** any interface action is wired. This file says what the
-spec must fix; how it is implemented is the developer's call (see `dev-architecture` in howls-dev).
+SRS must fix; where it is enforced is fixed by `ba-design`, the code by the developer.
 
 ## 1. Approval state machine (default shape)
 
@@ -35,7 +35,7 @@ Result/award : ACTIVE -> REVOKED
 
 - Approval **creates** result records linked to the proposal and the catalog item; it does not just flip the
   catalog item's status.
-- Whether a catalog item may have several results (per year, per round) is a business rule: the spec names the
+- Whether a catalog item may have several results (per year, per round) is a business rule: the SRS names the
   unique business key that blocks duplicates.
 - Revocation targets one result ID and records decision number/date, signer, reason, attachment; the source
   `APPROVED` record stays immutable. Audit `AWARD_REVOKED`.
@@ -57,7 +57,7 @@ Result/award : ACTIVE -> REVOKED
 
 - Map the project's real identity model (groups, org units, claims) to these capabilities in **one** place, not
   scattered across every handler or screen.
-- The spec carries a `role × action` matrix with `✓` / `—` cells and each role's data scope (system-wide /
+- The SRS carries a `role × action` matrix with `✓` / `—` cells and each role's data scope (system-wide /
   per-unit / own records only).
 
 ## 4. Capability contract with clients
@@ -80,7 +80,7 @@ Append-only; each entry: actor, timestamp, aggregate + ID, source state, target 
 data, record `version`. Show the history in chronological order on the record detail. Never infer legally
 significant history from an overwritable `updatedBy` field.
 
-## 6. Write sequence (declared in the spec, enforced server-side)
+## 6. Write sequence (declared in the SRS, enforced server-side)
 
 1. Resolve the authenticated identity.
 2. Load the record within the scope the user may see (out of scope = not found, no leak).
@@ -103,4 +103,4 @@ Never trust client-sent: creator, approver, approval time, signer, status, scope
 - User rich text is sanitized or rendered safely; plain notes stay plain text.
 
 The interface security checklist (CSRF, object-level authorization, mass assignment, page-size limits, sort
-allowlist, information leakage) belongs to `dev-verify` (howls-dev).
+allowlist, information leakage) belongs to `dev-review` (howls-dev).

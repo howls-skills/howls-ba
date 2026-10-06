@@ -1,15 +1,17 @@
 # howls-ba
 
-Plugin Claude Code gồm **2 skill phân tích nghiệp vụ (BA)**, dùng chung mọi dự án, mọi tech stack: viết spec từ yêu cầu và sinh tài liệu test case từ spec. Không sinh code. Interface trong spec theo đúng loại dự án có (endpoint, màn hình, lệnh CLI, event), quy ước lấy từ chính repo.
+Plugin Claude Code gồm **2 skill vai BA (phân tích nghiệp vụ)**, dùng chung mọi dự án, mọi tech stack: đọc hiểu hoặc viết SRS, rồi viết tài liệu thiết kế + kiến trúc + ADR. Không sinh code. Interface trong SRS theo đúng loại dự án có (endpoint, màn hình, lệnh CLI, event), quy ước lấy từ chính repo.
 
 ## Skill
 
 | Skill | Gọi khi nói | Việc |
 |---|---|---|
-| `ba-spec` | "viết spec", "phân tích yêu cầu", "đặc tả tính năng", "spec this feature" | Yêu cầu → spec ≤ 1 trang: intent, boundaries, entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, I/O matrix, ≤ 8 acceptance, ≤ 3 câu hỏi mở. |
-| `ba-test-cases` | "viết test case từ spec", "kiểm tra độ phủ spec", `cases <spec>`, `audit <spec>` | Sinh tài liệu test case (`TC-n` Given/When/Then, có nguồn) từ spec; audit các dòng spec chưa có case. |
+| `ba-srs` | "đọc SRS", "viết SRS", "phân tích yêu cầu", "đặc tả tính năng", `read <file>`, `write <yêu cầu>` | Đọc SRS có sẵn hoặc viết từ yêu cầu → SRS ≤ 1 trang: intent, boundaries, entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, I/O matrix, ≤ 8 acceptance, ≤ 3 câu hỏi mở. |
+| `ba-design` | "thiết kế", "chốt kiến trúc", "module layout", "API conventions", "viết ADR", `design <slug>`, `adr <tiêu đề>` | Tài liệu thiết kế: bố cục module + cây thư mục, phân tầng, data model (bảng, cột, khoá), bảng API + mã lỗi, chuỗi kiểm tra sau deploy; ADR cho mọi sai khác so với mặc định. |
 
-Luồng: `ba-spec` → `ba-test-cases cases` → code theo TDD (`dev-tdd` của howls-dev) → `ba-test-cases audit` trước bàn giao. Khi cài howls-pm, `pm-hub` tự gọi các skill này; checklist Excel cho QA dùng `srs-checklist` của howls-tester.
+Luồng: `ba-srs` → `ba-design` → Gate 1 (`pm-orchestrate` của howls-pm) → `dev-implement` (howls-dev) đọc SRS + design để lập plan task, `tester-testcase` (howls-tester) viết test case từ SRS và lấy tên bảng/cột từ design. BA sở hữu các file này; dev và tester chỉ đọc, thấy thiếu thì báo qua PM.
+
+Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì skill đọc trước, luật trong đó thắng (quy tắc đặt tên: `pm-evolve` của howls-pm).
 
 ## Cài đặt
 
@@ -24,15 +26,16 @@ Repo: https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git
 
 | File | Skill |
 |---|---|
-| `.howl/ba/specs/<slug>.md` | `ba-spec` |
-| `.howl/ba/test-cases/<slug>.md` | `ba-test-cases cases` |
+| `.howl/ba/srs/<slug>.md` | `ba-srs` |
+| `.howl/ba/design/<slug>.md` | `ba-design design` |
+| `.howl/ba/adr/NNNN-<slug>.md` | `ba-design` |
 
-Các file này nên commit cùng code. Nếu có `.howl/dev/project.md` (bản đồ codebase của howls-dev), `ba-spec` đọc nó để dùng lại entity và quy ước sẵn có.
+Các file này nên commit cùng code. Nếu có `.howl/dev/project.md` (bản đồ codebase của `dev-codemap`, howls-dev), hai skill đọc nó để dùng lại entity, bố cục và quy ước sẵn có.
 
 ## Cấu trúc
 
 ```
 .claude-plugin/plugin.json          version nguồn
-skills/ba-spec/                     SKILL.md, references/ (workflow-security, status-vocabulary), templates/SPEC.template.md
-skills/ba-test-cases/               SKILL.md, templates/test-cases.template.md
+skills/ba-srs/                      SKILL.md, references/ (workflow-security, status-vocabulary), templates/SRS.template.md
+skills/ba-design/                   SKILL.md, references/module-architecture.md, templates/ (DESIGN, ADR)
 ```
