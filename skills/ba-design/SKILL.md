@@ -1,6 +1,6 @@
 ---
 name: ba-design
-description: 'BA role: writes the design document for an approved SRS — module layout and directory tree, layering and dependency direction, the data model (tables, columns, keys), the API contract and error codes, the post-deploy verification checklist — at `.howl/ba/design/<slug>.md`, plus an ADR at `.howl/ba/adr/NNNN-<slug>.md` for every deviation from the defaults. Stack-agnostic: starts from the layout the repo already uses. Use after `ba-srs`, when starting a new project or a large vertical slice, when a change splits a module, adds a runtime/framework/database, extracts a service or breaks an API contract, or when asked "design this feature", "chốt kiến trúc", "thiết kế", "module layout", "API conventions", "write an ADR". Commands: `design <slug>` · `adr <title>`. Not for: requirements (ba-srs), task plans or code (dev-implement), test cases (tester-testcase), CI/CD or deployment (devops-pipeline, devops-deploy), UI visual design.'
+description: 'BA role: writes the design document for an approved SRS — module layout and directory tree, layering and dependency direction, the data model (tables, columns, keys), the API contract and error codes, the post-deploy verification checklist — at `.howl/ba/design/<slug>.md`, plus an ADR at `.howl/ba/adr/NNNN-<slug>.md` for every deviation from the defaults. Stack-agnostic: starts from the layout the repo already uses. Use after `ba-srs`, when starting a new project or a large vertical slice, when a change splits a module, adds a runtime/framework/database, extracts a service or breaks an API contract, or when asked "design this feature", "chốt kiến trúc", "thiết kế", "module layout", "API conventions", "write an ADR". Commands: `design <slug>` · `adr <title>`. Not for: requirements (ba-srs), task plans or code (dev-implement), test cases (tester-testcase), CI/CD or deployment (devops-pipeline, devops-deploy), UI visual design or DESIGN.md (ba-ui).'
 argument-hint: "design <slug> | adr <title>"
 ---
 
@@ -19,7 +19,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 - A new project or a large vertical slice: a layout must be chosen and the directory tree laid out.
 - A proposal to split a module, change packaging, add a runtime/library/framework/database, or extract a
   standalone service: `adr <title>`.
-- Not for: writing code, UI visual design, or an S change that stays inside one existing module and its
+- Not for: writing code, UI visual design (`ba-ui`), or an S change that stays inside one existing module and its
   contract (the SRS alone is enough).
 
 ## Input / Output

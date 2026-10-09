@@ -2,6 +2,16 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [2.1.0] - 2026-10-09
+
+### Added
+
+- Skill `ba-ui`: nơi duy nhất viết `DESIGN.md` ở gốc repo (nguồn sự thật UI). Lệnh `design init` (tạo file rỗng từ `DESIGN.template.md`, không ghi đè file có sẵn), `design add-screen <name> <slot> <components...>` (thêm dòng Screens kèm SRS ref + chỉ component/token màn hình đó cần mà chưa có), `design set <section>.<key> <value>`, `design sync <path|mockup|brief>` (repo đã có UI: chỉ trích token/component đang dùng). File bắt đầu rỗng, mỗi dòng trỏ tới màn hình dùng nó; dùng lại token có sẵn trong code/mockup trước khi tạo mới; luôn hiện diff trước khi ghi; trong run `pm-orchestrate` phần thêm được duyệt ở Gate 1 cùng SRS; dev thiếu token/component thì báo PM để `ba-ui` bổ sung.
+
+### Changed
+
+- `ba-design`: mục "Not for" trỏ thiết kế giao diện / `DESIGN.md` sang `ba-ui`.
+
 ## [2.0.0] - 2026-10-07
 
 ### Changed

@@ -1,6 +1,6 @@
 # howls-ba
 
-Plugin Claude Code độc lập (2 skill vai BA `ba-srs`, `ba-design` trong `skills/`); marketplace `howls-skills` ở repo riêng: https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git.
+Plugin Claude Code độc lập (3 skill vai BA `ba-srs`, `ba-design`, `ba-ui` trong `skills/`); marketplace `howls-skills` ở repo riêng: https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git.
 
 ## Nguồn version
 
@@ -24,4 +24,4 @@ Plugin Claude Code độc lập (2 skill vai BA `ba-srs`, `ba-design` trong `ski
 - Không ghi tên dự án, URL, tên người, đường dẫn máy cụ thể vào skill; quy ước stack phát hiện từ repo người dùng.
 - Mỗi quy tắc chỉ nằm ở một skill; skill khác (kể cả howls-pm, howls-dev, howls-tester) dẫn theo tên skill.
 - Tên skill `ba-<chức năng>`; mỗi skill có 1 dòng nạp override dự án `.claude/skills/<skill>-x-*` (quy tắc đặt tên: `pm-evolve` của howls-pm, `references/constitution.md`).
-- BA chỉ viết SRS, design, ADR; không plan task, không code, không test case.
+- BA chỉ viết SRS, design, ADR, `DESIGN.md` (UI); không plan task, không code, không test case.
