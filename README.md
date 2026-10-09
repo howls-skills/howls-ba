@@ -1,6 +1,6 @@
 # howls-ba
 
-Plugin Claude Code gồm **3 skill vai BA (phân tích nghiệp vụ)**, dùng chung mọi dự án, mọi tech stack: đọc hiểu hoặc viết SRS, rồi viết tài liệu thiết kế + kiến trúc + ADR, và giữ `DESIGN.md` (nguồn sự thật UI) lớn dần theo từng màn hình. Không sinh code. Interface trong SRS theo đúng loại dự án có (endpoint, màn hình, lệnh CLI, event), quy ước lấy từ chính repo.
+Plugin Claude Code gồm **3 skill vai BA (phân tích nghiệp vụ)**, dùng chung mọi dự án, mọi tech stack: đọc hiểu hoặc viết SRS, rồi viết tài liệu thiết kế + kiến trúc + ADR, và giữ `.howl/ba/DESIGN.md` (nguồn sự thật UI) lớn dần theo từng màn hình. Không sinh code. Interface trong SRS theo đúng loại dự án có (endpoint, màn hình, lệnh CLI, event), quy ước lấy từ chính repo.
 
 ## Skill
 
@@ -8,7 +8,7 @@ Plugin Claude Code gồm **3 skill vai BA (phân tích nghiệp vụ)**, dùng c
 |---|---|---|
 | `ba-srs` | "đọc SRS", "viết SRS", "phân tích yêu cầu", "đặc tả tính năng", `read <file>`, `write <yêu cầu>` | Đọc SRS có sẵn hoặc viết từ yêu cầu → SRS ≤ 1 trang: intent, boundaries, entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, I/O matrix, ≤ 8 acceptance, ≤ 3 câu hỏi mở. |
 | `ba-design` | "thiết kế", "chốt kiến trúc", "module layout", "API conventions", "viết ADR", `design <slug>`, `adr <tiêu đề>` | Tài liệu thiết kế: bố cục module + cây thư mục, phân tầng, data model (bảng, cột, khoá), bảng API + mã lỗi, chuỗi kiểm tra sau deploy; ADR cho mọi sai khác so với mặc định. |
-| `ba-ui` | "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec", `design init`, `design add-screen`, `design set`, `design sync` | Người duy nhất viết `DESIGN.md` ở gốc repo. File bắt đầu **rỗng**, chỉ thêm token / component / dòng Screens khi có màn hình dùng tới (mỗi dòng trỏ tới màn hình + SRS); repo đã có UI thì `sync` chỉ trích phần đang dùng. Không sinh code UI. |
+| `ba-ui` | "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec", `design init`, `design add-screen`, `design set`, `design sync` | Người duy nhất viết `.howl/ba/DESIGN.md` (repo cũ có `DESIGN.md` ở gốc thì hỏi rồi `git mv` vào). File bắt đầu **rỗng**, chỉ thêm token / component / dòng Screens khi có màn hình dùng tới (mỗi dòng trỏ tới màn hình + SRS); repo đã có UI thì `sync` chỉ trích phần đang dùng. Không sinh code UI. |
 
 Luồng: `ba-srs` → `ba-design` (+ `ba-ui` khi có màn hình) → Gate 1 (`pm-orchestrate` của howls-pm) → `dev-implement` (howls-dev) đọc SRS + design để lập plan task, `tester-testcase` (howls-tester) viết test case từ SRS và lấy tên bảng/cột từ design. BA sở hữu các file này; dev và tester chỉ đọc, thấy thiếu thì báo qua PM.
 
@@ -30,7 +30,7 @@ Repo: https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git
 | `.howl/ba/srs/<slug>.md` | `ba-srs` |
 | `.howl/ba/design/<slug>.md` | `ba-design design` |
 | `.howl/ba/adr/NNNN-<slug>.md` | `ba-design` |
-| `DESIGN.md` (gốc repo) | `ba-ui` |
+| `.howl/ba/DESIGN.md` | `ba-ui` |
 
 Các file này nên commit cùng code. Nếu có `.howl/dev/project.md` (bản đồ codebase của `dev-codemap`, howls-dev), hai skill đọc nó để dùng lại entity, bố cục và quy ước sẵn có.
 

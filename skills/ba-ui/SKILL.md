@@ -1,12 +1,12 @@
 ---
 name: ba-ui
-description: 'BA role: sole writer of the target repo''s root `DESIGN.md`, the UI source of truth (tokens, typography, spacing, layout, breakpoints, components, state matrix, accessibility, do/don''t, screens). The file starts empty and grows one screen at a time — every row points to a screen that uses it. Stack-agnostic: reuses tokens and components already in the code or mockups before inventing any. Use when a screen is added, a token/component is missing, a repo with existing UI needs its design captured, or when asked "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec". Commands: `design init` · `design add-screen <name> <slot> <components...>` · `design set <section>.<key> <value>` · `design sync <path|mockup|brief>`. Not for: architecture, data model, API or ADRs (ba-design), requirements (ba-srs), UI code (dev-implement).'
+description: 'BA role: sole writer of the target repo''s `.howl/ba/DESIGN.md`, the UI source of truth (tokens, typography, spacing, layout, breakpoints, components, state matrix, accessibility, do/don''t, screens). The file starts empty and grows one screen at a time — every row points to a screen that uses it. Stack-agnostic: reuses tokens and components already in the code or mockups before inventing any. Use when a screen is added, a token/component is missing, a repo with existing UI needs its design captured, or when asked "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec". Commands: `design init` · `design add-screen <name> <slot> <components...>` · `design set <section>.<key> <value>` · `design sync <path|mockup|brief>`. Not for: architecture, data model, API or ADRs (ba-design), requirements (ba-srs), UI code (dev-implement).'
 argument-hint: "design init | add-screen <name> <slot> <components...> | set <section>.<key> <value> | sync <path|mockup|brief>"
 ---
 
 # ba-ui
 
-Keeps `DESIGN.md` at the root of the target repo as the single source of truth for what the user sees. The file
+Keeps `.howl/ba/DESIGN.md` in the target repo as the single source of truth for what the user sees. The file
 starts **empty** and grows only as screens land: no default palette, no sample tables, no entry "just in case".
 Output is a document, never code. The BA owns this file; developers read it and never edit it — a missing
 token or component found during coding comes back through the PM.
@@ -26,7 +26,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `design init` | Target repo | `<repo>/DESIGN.md` copied from [templates/DESIGN.template.md](templates/DESIGN.template.md), Meta `project` + `updated` filled, every section empty |
+| `design init` | Target repo | `<repo>/.howl/ba/DESIGN.md` copied from [templates/DESIGN.template.md](templates/DESIGN.template.md), Meta `project` + `updated` filled, every section empty |
 | `design add-screen <name> <slot> <components...>` | Screen name, slot (`page` / `panel` / `modal` / `confirm`, as in the SRS), components it uses | One Screens row (with SRS ref) + one State matrix row + only the components/tokens that screen needs and that are not present yet |
 | `design set <section>.<key> <value>` | e.g. `tokens.color-primary #1B4F80`, `layout.drawer 60vw` | Exactly one row added or changed |
 | `design sync <path\|mockup\|brief>` | A directory or file of UI code, a mockup image, or a written brief | Rows for the tokens/components/screens **actually in use**, nothing else |
@@ -37,7 +37,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
   - the SRS `.howl/ba/srs/<slug>.md` — screens, slots and `loading | empty | error | saving` states;
   - the existing `DESIGN.md`, the repo's style sources (CSS variables, theme files, component folders), mockups;
   - `.howl/dev/project.md` when present (where UI code lives).
-- **Output**: `<repo>/DESIGN.md` only, shown as a diff before it is written; inside a `pm-orchestrate` run the
+- **Output**: `<repo>/.howl/ba/DESIGN.md` only, shown as a diff before it is written; inside a `pm-orchestrate` run the
   additions are drafted in the plan file next to the SRS and persisted after Gate 1.
 
 ## References to load
@@ -52,7 +52,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 ### Ownership
 
 1. `DESIGN.md` is the single source of truth for UI and only this skill writes it.
-   - It never generates UI code and never modifies any file other than `<repo>/DESIGN.md`.
+   - It never generates UI code and never modifies any file other than `<repo>/.howl/ba/DESIGN.md`.
 2. Status vocabulary, labels and roles belong to `ba-srs`; `DESIGN.md` links the SRS, never copies them.
    - A status chip's color role comes from the SRS; only the token behind that role lives here.
 3. A developer who finds a missing token or component reports it to the PM; this skill adds it (same loopback
@@ -88,6 +88,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 12. `init` never overwrites an existing `DESIGN.md` — stop with an error and suggest `set` or `add-screen`
     (or `sync` when the file is out of date with the code).
 13. After approval, a change is announced through the PM with its diff; never edit `DESIGN.md` silently.
+    - A legacy root `DESIGN.md` with no `.howl/ba/DESIGN.md` → before any command, ask once, then `git mv` it to
+      `.howl/ba/DESIGN.md` (content unchanged). Both exist → report it and use `.howl/ba/`; never merge silently.
 14. No code, no component files, no style files, no scaffolding. Never commit.
 15. Prose in the language the user writes in; token names, component names and section headings stay English.
 

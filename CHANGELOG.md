@@ -2,6 +2,12 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.0] - 2026-10-09
+
+### Changed
+
+- **BREAKING:** `ba-ui` ghi file design UI ở `.howl/ba/DESIGN.md` thay cho `DESIGN.md` ở gốc repo; repo cũ còn `DESIGN.md` ở gốc thì `ba-ui` hỏi một lần rồi `git mv` vào `.howl/ba/` (giữ nguyên nội dung); có cả hai thì báo và dùng bản trong `.howl/ba/`.
+
 ## [2.1.0] - 2026-10-09
 
 ### Added
