@@ -65,7 +65,7 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 7. Changing the database, migration tool, auth model, framework, runtime version or production topology means
    stopping for a user decision and recording an ADR.
 8. Every design ships with its post-deploy verification sequence; a design that cannot be verified is not
-   finished. `devops-monitor` (howls-devops) runs it after a deploy.
+   finished. The sequence is run by `devops-monitor check <env> <slug>` (howls-devops) after a deploy.
 9. ADRs: `.howl/ba/adr/NNNN-<slug>.md`, `NNNN` = next free number (4 digits). Status starts `Proposed`; only
    the user moves it to `Accepted`. Never edit an accepted ADR — supersede it.
 10. A change after approval updates the design's Change log and is announced through the PM; never silently.

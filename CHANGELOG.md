@@ -2,6 +2,13 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.0.2] - 2026-11-13
+
+### Changed
+
+- Link cài đặt và link repo trỏ về GitHub (`github.com/howls-skills`, nguồn chuẩn); scm là bản dự phòng.
+- `ba-design`: quy tắc 8 ghi rõ chuỗi kiểm tra sau deploy do `devops-monitor check <env> <slug>` chạy sau mỗi lần deploy.
+
 ## [3.0.1] - 2026-10-12
 
 ### Changed

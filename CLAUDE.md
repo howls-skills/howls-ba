@@ -1,27 +1,27 @@
 # howls-ba
 
-Plugin Claude Code độc lập (3 skill vai BA `ba-srs`, `ba-design`, `ba-ui` trong `skills/`); marketplace `howls-skills` ở repo riêng: https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git.
+Standalone Claude Code plugin (3 BA-role skills `ba-srs`, `ba-design`, `ba-ui` in `skills/`); the `howls-skills` marketplace lives in its own repo: https://github.com/howls-skills/howls-skills-marketplace.git.
 
-## Nguồn version
+## Version source
 
 - `.claude-plugin/plugin.json` → `version`.
-- Sau khi release: sync `version` của entry `howls-ba` trong `.claude-plugin/marketplace.json` của repo marketplace.
+- After a release: sync the `version` of the `howls-ba` entry in `.claude-plugin/marketplace.json` of the marketplace repo.
 
-## Quy tắc bump version + changelog (bắt buộc)
+## Version bump + changelog rules (mandatory)
 
-- Mọi commit sửa nội dung ⇒ cùng commit đó nâng version + thêm mục `CHANGELOG.md`. Không bump khi chỉ sửa `CLAUDE.md`, `.gitignore`.
-- Semver: patch = fix, docs, refactor không đổi hành vi; minor = thêm skill/reference/template/lệnh, đổi hành vi tương thích ngược; major = đổi tên skill, lệnh, đường dẫn output `.howl/ba/`, cấu trúc frontmatter SRS / design / ADR, hành vi mặc định.
-- Nhiều thay đổi một commit ⇒ lấy mức cao nhất, bump một lần.
-- Mục changelog: `## [x.y.z] - YYYY-MM-DD` (ngày hôm nay, ISO), nhóm `### Added / Changed / Fixed / Removed`, mỗi dòng nói việc gì thay đổi cho người dùng.
-- Chưa có smoke test (không có script); nếu thêm script thì thêm `tests/` và chạy trước khi commit.
-- Sau khi commit: `git tag v<version>`.
-- Commit message theo Conventional Commits, tiếng Việt.
+- Every commit that changes content ⇒ the same commit bumps the version and adds a `CHANGELOG.md` entry. No bump when only `CLAUDE.md` or `.gitignore` changes.
+- Semver: patch = fix, docs, refactor with no behaviour change; minor = new skill/reference/template/command, backward-compatible behaviour change; major = renaming a skill or command, an output path under `.howl/ba/`, the SRS / design / ADR frontmatter structure, or default behaviour.
+- Several changes in one commit ⇒ take the highest level, bump once.
+- Changelog entry: `## [x.y.z] - YYYY-MM-DD` (today, ISO), groups `### Added / Changed / Fixed / Removed`, each line says what changed for the user.
+- No smoke test yet (no scripts); if scripts are added, add `tests/` and run them before committing.
+- After committing: `git tag v<version>`.
+- Commit messages follow Conventional Commits, in Vietnamese.
 
-## Quy ước
+## Conventions
 
-- Nội dung SKILL.md, reference, template: tiếng Anh. README, CHANGELOG, CLAUDE.md: tiếng Việt.
-- SKILL.md ≤ 200 dòng; chi tiết để ở `references/`, mẫu ở `templates/`.
-- Không ghi tên dự án, URL, tên người, đường dẫn máy cụ thể vào skill; quy ước stack phát hiện từ repo người dùng.
-- Mỗi quy tắc chỉ nằm ở một skill; skill khác (kể cả howls-pm, howls-dev, howls-tester) dẫn theo tên skill.
-- Tên skill `ba-<chức năng>`; mỗi skill có 1 dòng nạp override dự án `.claude/skills/<skill>-x-*` (quy tắc đặt tên: `pm-evolve` của howls-pm, `references/constitution.md`).
-- BA chỉ viết SRS, design, ADR, `DESIGN.md` (UI); không plan task, không code, không test case.
+- CLAUDE.md in English; README + CHANGELOG follow DOC_LANG (Vietnamese); commit messages Conventional Commits in Vietnamese; skill content (SKILL.md, references, templates) in English.
+- SKILL.md ≤ 200 lines; details in `references/`, samples in `templates/`.
+- Do not put project names, URLs, personal names or machine paths in skills; stack conventions are detected from the user's repo.
+- Each rule lives in one skill only; other skills (including howls-pm, howls-dev, howls-tester) point to it by skill name.
+- Skill names are `ba-<function>`; each skill has one line loading the project override `.claude/skills/<skill>-x-*` (naming rules: `pm-evolve` of howls-pm, `references/constitution.md`).
+- BA only writes the SRS, design, ADRs and `DESIGN.md` (UI); no task plans, no code, no test cases.

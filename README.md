@@ -17,24 +17,24 @@ Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì 
 ## Cài đặt
 
 ```bash
-claude plugin marketplace add https://scm.howlpendragon.io.vn/howls-skills/howls-skills.git
+claude plugin marketplace add https://github.com/howls-skills/howls-skills-marketplace.git
 claude plugin install howls-ba@howls-skills
 ```
 
-Repo: https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git
+Repo: https://github.com/howls-skills/howls-ba.git
 
 ## Cài bằng npx skills (claude, codex, agy)
 
 Cài vào dự án (bản gốc ở `.agents/skills/`: codex và agy đọc trực tiếp, claude qua symlink `.claude/skills/`):
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git -a claude-code -a codex -a antigravity-cli -y
+npx skills add https://github.com/howls-skills/howls-ba.git -a claude-code -a codex -a antigravity-cli -y
 ```
 
 Cài global (bản gốc `~/.agents/skills`, symlink sang `~/.claude/skills`, `~/.codex/skills`): thêm `-g`.
 
 ```bash
-npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git -a claude-code -a codex -a antigravity-cli -y -g
+npx skills add https://github.com/howls-skills/howls-ba.git -a claude-code -a codex -a antigravity-cli -y -g
 ```
 
 agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account hag):
