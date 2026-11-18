@@ -1,7 +1,6 @@
 # Status vocabulary (canonical)
 
-Single source for status values, labels and semantic color roles. Other skills link here; never redefine this
-table elsewhere.
+Single source for status values, labels and color roles; other skills link here, never redefine it.
 
 ## Naming rules
 
@@ -27,7 +26,7 @@ table elsewhere.
 | Result/award | `ACTIVE` | In effect | `success` | Created on approval |
 | Result/award | `REVOKED` | Revoked | `error` | Decision data, signer, reason required |
 
-Labels in another UI language are translated in the project's string files, not here. Pick one color role for
+Labels (and their translations) live in the project's string files, not here. Pick one color role for
 `RETURNED` system-wide (default `error`).
 
 ## Color role → rendering
@@ -44,8 +43,6 @@ Text contrast ≥ 4.5:1 on the chip background, in every theme the project ships
 
 ## Extending for a feature
 
-1. Add the state to the SRS's lifecycle diagram and a row to its Transitions table; its label goes in the
-   project's string files, its color role in the SRS.
-2. Reuse an existing value when the meaning matches; add a value only for a genuinely different status.
-3. A status shared by several features → update the table above, don't duplicate it.
-4. Never change the meaning of a released value; add a new value and migrate data.
+1. Add the state to the SRS's lifecycle diagram, a row to its Transitions table and its color role.
+2. Reuse an existing value when the meaning matches; a status shared by several features updates the table above.
+3. Never change the meaning of a released value; add a new value and migrate data.

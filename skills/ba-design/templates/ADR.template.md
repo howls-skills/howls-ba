@@ -1,7 +1,8 @@
 # ADR-<NNNN>: <Short decision title, active voice>
 
 > Write to `.howl/ba/adr/NNNN-<slug>.md` in the target repository (`NNNN` = next free number).
-> Delete these `>` lines once filled in.
+> Write one only if the ADR test in `references/module-architecture.md` passes. 1–3 sentences (Decision +
+> Context) may be enough; delete sections that carry no weight and these `>` lines once filled in.
 
 | Field | Value |
 | --- | --- |

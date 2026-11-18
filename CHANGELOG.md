@@ -2,6 +2,29 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [3.1.0] - 2026-11-18
+
+Đợt hấp thu điểm mạnh từ bộ skill của Matt Pocock (sau benchmark N4 + N6 trên ecommune) và cô đọng: mỗi luật một chủ.
+
+### Added
+
+- `ba-srs`: bảng `## Terms` trong SRS (thuật ngữ, định nghĩa, từ cần tránh), chỉ cho thuật ngữ riêng của dự án có từ đồng nghĩa hoặc dễ nhầm.
+- `ba-design`: mục `## Test seams` trong design: mỗi luồng một điểm đặt test cao nhất, phụ thuộc nào chạy thật tại máy, một dòng "bắt được gì / sót gì"; duyệt ở Gate 1.
+
+### Changed
+
+- `ba-srs`: câu hỏi mở chỉ gồm quyết định (sự kiện thì tự tra), đánh số, mỗi câu kèm `Recommended: <trả lời> — <lý do>`; bỏ trần 3 câu. "Open decisions" của `ba-design` theo cùng định dạng.
+- `ba-design`: chỉ viết ADR khi quyết định khó đảo ngược, gây bất ngờ nếu thiếu ngữ cảnh và là một đánh đổi thật (cả ba); ADR được dài 1–3 câu. Sáu tình huống cũ còn là nơi cần xem, không còn bắt buộc.
+- Mã lỗi: `403` chỉ khi bản ghi trong phạm vi nhưng thiếu quyền; ngoài phạm vi là `404` (trước đây hai dòng mâu thuẫn).
+- Chuỗi 7 bước ghi phía server trỏ về `dev-review` `references/security.md`; `allowedActions`, `version`, trường audit có một chủ là `workflow-security.md`.
+- Mô tả của 3 skill rút từ ~860–960 xuống ≤ 450 ký tự; bỏ các mục "When to use" và "Previous / next phase" lặp mô tả.
+
+### Fixed
+
+- Bản nháp trong run `pm-orchestrate` được ghi ngay ra file với `status: draft` (riêng `DESIGN.md` là diff chưa commit), Gate 1 duyệt; chỉ khi dùng độc lập mới chờ người dùng đồng ý rồi ghi.
+- `ba-srs`: SRS cho thay đổi nhỏ giữ mục Interfaces khi có thêm / đổi interface (ví dụ cờ CLI) và giữ Change log; "không cần SRS" chỉ áp cho thay đổi không đổi hành vi.
+- `ba-design`: có đường đi khi không có codebase map; bảng contract có dạng cho CLI và event; thay đổi không deploy thì ghi lệnh kiểm sau merge thay cho chuỗi sau deploy.
+
 ## [3.0.2] - 2026-11-13
 
 ### Changed

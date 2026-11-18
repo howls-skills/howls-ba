@@ -6,7 +6,7 @@ Plugin Claude Code gồm **3 skill vai BA (phân tích nghiệp vụ)**, dùng c
 
 | Skill | Gọi khi nói | Việc |
 |---|---|---|
-| `ba-srs` | "đọc SRS", "viết SRS", "phân tích yêu cầu", "đặc tả tính năng", `read <file>`, `write <yêu cầu>` | Đọc SRS có sẵn hoặc viết từ yêu cầu → SRS ≤ 1 trang: intent, boundaries, entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, I/O matrix, ≤ 8 acceptance, ≤ 3 câu hỏi mở. |
+| `ba-srs` | "đọc SRS", "viết SRS", "phân tích yêu cầu", "đặc tả tính năng", `read <file>`, `write <yêu cầu>` | Đọc SRS có sẵn hoặc viết từ yêu cầu → SRS ≤ 1 trang: intent, boundaries, entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, I/O matrix, ≤ 8 acceptance, bảng thuật ngữ, câu hỏi quyết định kèm đề xuất. |
 | `ba-design` | "thiết kế", "chốt kiến trúc", "module layout", "API conventions", "viết ADR", `design <slug>`, `adr <tiêu đề>` | Tài liệu thiết kế: bố cục module + cây thư mục, phân tầng, data model (bảng, cột, khoá), bảng API + mã lỗi, chuỗi kiểm tra sau deploy; ADR cho mọi sai khác so với mặc định. |
 | `ba-ui` | "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec", `design init`, `design add-screen`, `design set`, `design sync` | Người duy nhất viết `.howl/ba/DESIGN.md` (repo cũ có `DESIGN.md` ở gốc thì hỏi rồi `git mv` vào). File bắt đầu **rỗng**, chỉ thêm token / component / dòng Screens khi có màn hình dùng tới (mỗi dòng trỏ tới màn hình + SRS); repo đã có UI thì `sync` chỉ trích phần đang dùng. Không sinh code UI. |
 

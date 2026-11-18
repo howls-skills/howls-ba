@@ -1,7 +1,7 @@
 # Workflow, roles and capabilities (SRS level)
 
-Lock down the state machine, roles and audit **before** any interface action is wired. This file says what the
-SRS must fix; where it is enforced is fixed by `ba-design`, the code by the developer.
+What the SRS must fix (states, roles, capabilities, audit) before any interface action is wired. Enforcement
+order and the interface security checklist: `dev-review` (howls-dev) `references/security.md`.
 
 ## 1. Approval state machine (default shape)
 
@@ -19,9 +19,8 @@ DRAFT ──submit──> PENDING_APPROVAL ──approve──> APPROVED
 | `edit` | `DRAFT` \| `RETURNED` (unchanged) | `EDITOR` \| `SUBMITTER` | — | `PROPOSAL_UPDATED` |
 | `delete` | `DRAFT` only | `EDITOR` | — | `PROPOSAL_DELETED` |
 
-Default rule: deletable only in `DRAFT`; editable only in `DRAFT` and `RETURNED`; an `APPROVED` record is
-immutable. Revocation is **not** rewriting an approved record — see §2. Labels come from
-[status-vocabulary.md](status-vocabulary.md).
+Deletable only in `DRAFT`; editable only in `DRAFT` and `RETURNED`; `APPROVED` is immutable (revocation: §2).
+Labels: [status-vocabulary.md](status-vocabulary.md).
 
 ## 2. Separate lifecycles
 
@@ -33,16 +32,13 @@ Proposal     : DRAFT -> PENDING_APPROVAL -> RETURNED / APPROVED
 Result/award : ACTIVE -> REVOKED
 ```
 
-- Approval **creates** result records linked to the proposal and the catalog item; it does not just flip the
-  catalog item's status.
-- Whether a catalog item may have several results (per year, per round) is a business rule: the SRS names the
-  unique business key that blocks duplicates.
+- Approval **creates** result records linked to the proposal and the catalog item; the SRS names the unique
+  business key that decides whether an item may have several results (per year, per round).
 - Revocation targets one result ID and records decision number/date, signer, reason, attachment; the source
   `APPROVED` record stays immutable. Audit `AWARD_REVOKED`.
 - Deactivating a catalog item (`CATALOG_DEACTIVATED`) does not revoke issued results; separate capabilities,
   separate audit.
-- "Selectable in a new record" considers catalog status, open proposals and valid results together — never one
-  merged status field.
+- "Selectable in a new record" combines catalog status, open proposals and valid results — never one field.
 
 ## 3. Roles and scope
 
@@ -55,10 +51,10 @@ Result/award : ACTIVE -> REVOKED
 | `REVOKER` | Revoke a valid result with decision data and reason |
 | `ADMIN` | Configure scope, handle exceptions; **must not** bypass the audit log |
 
-- Map the project's real identity model (groups, org units, claims) to these capabilities in **one** place, not
-  scattered across every handler or screen.
-- The SRS carries a `role × action` matrix with `✓` / `—` cells and each role's data scope (system-wide /
-  per-unit / own records only).
+- Map the project's identity model (groups, org units, claims) to these roles in **one** place (one SRS row,
+  one authorization component), never scattered across handlers or screens.
+- The SRS carries a `role × action` matrix (`✓` / `—`) with each role's data scope (system-wide / per-unit /
+  own records).
 
 ## 4. Capability contract with clients
 
@@ -69,28 +65,22 @@ Every record returned to a client (UI, CLI, other service) carries:
 ```
 
 - `allowedActions` ⊆ the actions in the role matrix, computed from the current user **and** the record state.
-- `version` is the optimistic-locking counter, incremented on every write.
-- Clients hide or disable actions from `allowedActions` and explain why; the server re-checks anyway.
-- Capability changed between load and click → a normal "forbidden" or "conflict" error, then reload.
-- Lists return `allowedActions` per row in the same response; no extra permission call per row.
+- `version` is the optimistic-locking counter, incremented on every write; a transition sends it back (`version`
+  field or an `If-Match` header).
+- Clients hide or disable actions from `allowedActions` and explain why; the server re-checks anyway, and a
+  capability changed since load answers a normal forbidden/conflict error, then the client reloads.
+- Lists return `allowedActions` per row in the same response; no permission call per row.
 
 ## 5. Audit events
 
 Append-only; each entry: actor, timestamp, aggregate + ID, source state, target state, action, reason, decision
-data, record `version`. Show the history in chronological order on the record detail. Never infer legally
-significant history from an overwritable `updatedBy` field.
+data, record `version`, correlation id. Show the history in chronological order on the record detail. Never
+infer legally significant history from an overwritable `updatedBy` field.
 
-## 6. Write sequence (declared in the SRS, enforced server-side)
+## 6. Server-managed data
 
-1. Resolve the authenticated identity.
-2. Load the record within the scope the user may see (out of scope = not found, no leak).
-3. Check the capability for this action.
-4. Check current state and `version`.
-5. Validate server-managed and user-entered data separately.
-6. Store the change and its audit entry in **one transaction**.
-7. Return the updated record with current `allowedActions`.
-
-Never trust client-sent: creator, approver, approval time, signer, status, scope, audit data.
+Never trust client-sent: creator, approver, approval time, signer, status, scope, audit data. The server-side
+write order is `dev-review` (howls-dev) `references/security.md` §2.
 
 ## 7. Integrity rules to lock down
 
@@ -99,8 +89,4 @@ Never trust client-sent: creator, approver, approval time, signer, status, scope
 - Min/max item count before submit.
 - Required data per transition: return reason, revocation reason, deadline, approval note, decision data,
   signer, attachment.
-- Freshness check for transitions: `version` or an `If-Match` equivalent.
 - User rich text is sanitized or rendered safely; plain notes stay plain text.
-
-The interface security checklist (CSRF, object-level authorization, mass assignment, page-size limits, sort
-allowlist, information leakage) belongs to `dev-review` (howls-dev).

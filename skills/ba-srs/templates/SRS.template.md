@@ -23,6 +23,14 @@ sentences of context: what manual process or current behaviour it replaces.
 - **Never**: <explicitly out of scope, e.g. no schema change, no new navigation entry>
 - **Source**: <SRS §… / mockup / the user's words justifying every field, label or rule touched>
 
+## Terms
+
+> Only project-specific terms with synonyms in the sources or likely confusion; omit when empty.
+
+| Term | Definition | Avoid |
+| --- | --- | --- |
+| `<term>` | <one line> | <synonyms never used> |
+
 ## 3. Entities
 
 | Entity | Description | Business key | Owner |
@@ -103,7 +111,9 @@ data, `version`.
 
 ## 11. Open questions
 
-1. …
+> Decisions only (facts are looked up first); the PM asks them at Gate 1.
+
+1. <question worded so "yes" accepts the recommendation>? Recommended: <answer> — <reason>
 
 Write "No open questions" when none remain.
 

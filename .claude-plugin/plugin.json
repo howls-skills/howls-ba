@@ -1,6 +1,6 @@
 {
   "name": "howls-ba",
-  "version": "3.0.2",
+  "version": "3.1.0",
   "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết .howl/ba/DESIGN.md (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
   "author": {
     "name": "Howl"

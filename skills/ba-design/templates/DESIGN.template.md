@@ -35,11 +35,22 @@ Migrations: additive | destructive (ADR-<NNNN>).
 
 ## 4. API contract
 
+> HTTP shown. Keep only the interface kinds the SRS lists: a CLI uses `Command | Flags | Output | Exit codes`,
+> an event `Name | Producer | Payload | Consumers`.
+
 | Method | Path | Query | Body | Success | Errors |
 | --- | --- | --- | --- | --- | --- |
 | `POST` | `<prefix>/<resources>/{id}/submit` | — | `{ version }` | `200` record + `allowedActions` | 403, 404, 409, 422 |
 
 Error body: `code`, `message`, correlation id. Codes follow the repo, else `references/module-architecture.md`.
+
+## Test seams
+
+> Per user-visible flow, the highest seam a test can drive; aim for one per flow. Dev tests only at these seams.
+
+| Flow | Seam | Real locally | Mocked (outside the system only) | Catches / misses |
+| --- | --- | --- | --- | --- |
+| Submit | `POST …/{id}/submit` through the real guard chain | DB | mail provider | auth, transition, audit / UI |
 
 ## 5. Decisions
 
@@ -51,7 +62,7 @@ Error body: `code`, `message`, correlation id. Codes follow the repo, else `refe
 
 ## 7. Open decisions
 
-1. <Waiting for the user, ≤ 3.>
+1. <question worded so "yes" accepts the recommendation>? Recommended: <answer> — <reason>
 
 ## Change log
 
