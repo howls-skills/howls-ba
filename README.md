@@ -10,7 +10,7 @@ Plugin Claude Code gồm **3 skill vai BA (phân tích nghiệp vụ)**, dùng c
 | `ba-design` | "thiết kế", "chốt kiến trúc", "module layout", "API conventions", "viết ADR", `design <slug>`, `adr <tiêu đề>` | Tài liệu thiết kế: bố cục module + cây thư mục, phân tầng, data model (bảng, cột, khoá), bảng API + mã lỗi, chuỗi kiểm tra sau deploy; ADR cho mọi sai khác so với mặc định. |
 | `ba-ui` | "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec", `design init`, `design add-screen`, `design set`, `design sync` | Người duy nhất viết `.howl/ba/DESIGN.md` (repo cũ có `DESIGN.md` ở gốc thì hỏi rồi `git mv` vào). File bắt đầu **rỗng**, chỉ thêm token / component / dòng Screens khi có màn hình dùng tới (mỗi dòng trỏ tới màn hình + SRS); repo đã có UI thì `sync` chỉ trích phần đang dùng. Không sinh code UI. |
 
-Luồng: `ba-srs` → `ba-design` (+ `ba-ui` khi có màn hình) → Gate 1 (`pm-orchestrate` của howls-pm) → `dev-implement` (howls-dev) đọc SRS + design để lập plan task, `tester-testcase` (howls-tester) viết test case từ SRS và lấy tên bảng/cột từ design. BA sở hữu các file này; dev và tester chỉ đọc, thấy thiếu thì báo qua PM.
+Luồng: `ba-srs` → `ba-design` (chỉ cỡ L hoặc khi có kiến trúc mới / ADR; cỡ M / CRUD 1 module nhúng `## Technical notes & Test seams` ngay trong SRS) (+ `ba-ui` khi có màn hình, chạy gộp trong 1 brief `BA-<slug>` trên pane `ba` `agy` Neon dưới `pm-orca`) → Gate 1 (`pm-orchestrate` của howls-pm) → `dev-implement` (howls-dev) và `tester-testcase` (howls-tester). `ba-design` và `ba-ui` đặt `disable-model-invocation: true` để tiết kiệm context load. BA sở hữu các file này; dev và tester chỉ đọc, thấy thiếu thì báo qua PM.
 
 Project override: có `.claude/skills/<skill>-x-*/SKILL.md` trong dự án thì skill đọc trước, luật trong đó thắng (quy tắc đặt tên: `pm-evolve` của howls-pm).
 
@@ -37,7 +37,7 @@ Cài global (bản gốc `~/.agents/skills`, symlink sang `~/.claude/skills`, `~
 npx skills add https://github.com/howls-skills/howls-ba.git -a claude-code -a codex -a antigravity-cli -y -g
 ```
 
-agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account hag):
+agy global: agy không đọc `~/.gemini/antigravity-cli/skills`; tạo một lần (thư mục config dùng chung cho mọi account `howl agy`):
 
 ```bash
 printf '{"entries":[{"path":"%s/.agents/skills"}]}\n' "$HOME" > ~/.gemini/config/skills.json

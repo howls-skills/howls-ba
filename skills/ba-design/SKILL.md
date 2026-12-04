@@ -1,6 +1,7 @@
 ---
 name: ba-design
-description: 'BA role: writes the design for an approved SRS at `.howl/ba/design/<slug>.md` (layout, data model, API contract, test seams, post-deploy checks) plus ADRs at `.howl/ba/adr/`, starting from the layout the repo already uses. Use after `ba-srs` for an M/L feature or new project, or when asked "design this feature", "chốt kiến trúc", "thiết kế", "module layout", "API conventions", "write an ADR". Not for: requirements (ba-srs), UI design (ba-ui).'
+description: 'Write architecture/data/API design doc at .howl/ba/design/<slug>.md and ADRs at .howl/ba/adr/.'
+disable-model-invocation: true
 argument-hint: "design <slug> | adr <title>"
 ---
 
@@ -21,7 +22,9 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
     `dev-codemap` (howls-dev) first; not installed or skipped by the PM → read only what the feature touches and
     say so in the Done report;
   - stack signals detected from the repo (manifests, `CLAUDE.md` / `AGENTS.md`).
-  - An S change that stays inside one existing module and its contract needs no design; the SRS is enough.
+  - An S change, or an M / single-module CRUD feature that follows the existing repo layout with no ADR or complex
+    state machine, needs no separate design file — put `## Technical notes & Test seams` inline in the SRS instead.
+  - Read `context.md` (when provided by the PM) before opening extra source files.
 - **Output** (standalone: shown before written; inside a `pm-orchestrate` run: written at once with
   `status: draft`, approved at Gate 1):
   1. `.howl/ba/design/<slug>.md` per [templates/DESIGN.template.md](templates/DESIGN.template.md): layout +
@@ -51,8 +54,10 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
    [references/module-architecture.md](references/module-architecture.md#api-conventions) unless the repo already
    has its own — then the repo wins and the reference is not cited.
    - Status vocabulary and roles come from `ba-srs`; never invent them here.
-6. Data model: every table and column traces to an SRS field (`From SRS field`); a column with no SRS field is
-   an Open question of the SRS, not a design choice. Testers read these names, so they are exact.
+6. Data model & API deltas: never duplicate the SRS's Fields or Endpoints tables — link SRS §3 / §8 and record only
+   technical deltas (SQL types, indexes, constraints, exact table/column names, error codes). Every table and column
+   traces to an SRS field (`From SRS field`); a column with no SRS field is an Open question of the SRS, not a design
+   choice. Testers read these names, so they are exact.
 7. Changing the database, migration tool, auth model, framework, runtime version or production topology stops
    for a user decision (an Open decision, rule 9 for the ADR).
 8. Every design ships with its post-deploy verification sequence; a design that cannot be verified is not

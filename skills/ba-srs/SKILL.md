@@ -1,6 +1,6 @@
 ---
 name: ba-srs
-description: 'BA role: reads a client SRS/PRD or writes a one-page SRS at `.howl/ba/srs/<slug>.md` that fixes terms, entities, states, roles, interfaces and acceptance before coding. Use when a feature has business states, roles or data rules; triggers: "read this SRS", "write an SRS", "spec this feature", "phân tích yêu cầu", "đọc SRS", "viết SRS", "đặc tả tính năng". Not for: architecture or ADRs (ba-design), test cases (tester-testcase).'
+description: 'BA role: reads a client SRS/PRD or writes a one-page SRS at `.howl/ba/srs/<slug>.md` fixing terms, entities, states, roles, interfaces and acceptance. Triggers: "đọc SRS", "viết SRS", "phân tích yêu cầu", "đặc tả tính năng".'
 argument-hint: "read <srs-file> [<slug>] | write <requirement> [<slug>]"
 ---
 
@@ -16,9 +16,9 @@ over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 - **Input**:
   - `read`: the requirement document (SRS, PRD, ticket, `docs/**`, a file the user points at);
   - `write`: the business description and the user's words;
-  - both: mockups, screenshots, paper forms, regulations, API drafts; `.howl/dev/project.md` when present
-    (existing entities, interfaces, conventions). No map on an existing repo → read only what the feature
-    touches; `dev-codemap` (howls-dev) builds the full map if installed.
+  - both: mockups, screenshots, paper forms, regulations, API drafts; shared exploration notes (`context.md` when
+    provided by the PM) and `.howl/dev/project.md` (existing entities, interfaces, conventions). Read `context.md`
+    first before opening extra source files; no map on an existing repo → read only what the feature touches.
 - **Output**: one SRS following [templates/SRS.template.md](templates/SRS.template.md) at
   `.howl/ba/srs/<slug>.md`, its decision questions in `## Open questions` (rule 12).
   - `<slug>`: kebab-case feature name.
@@ -44,7 +44,10 @@ Load only the file you need.
    - No behaviour change (cosmetic, refactor): no SRS. Small change (no new entity, no state): Intent, Boundaries,
      I/O matrix, Acceptance, Open questions, plus Interfaces when the change adds or alters one (rule 10) and the
      Change log once the SRS is amended.
-   - The body stays ≤ 1 page; the Fields table does not count toward the cap.
+   - **M / single-module CRUD** (stays inside the existing repo layout, no complex state machine, no ADR): add an
+     inline `## Technical notes & Test seams` section (exact table/column names, error codes, test seams, post-deploy
+     check) right in `.howl/ba/srs/<slug>.md` so no separate `design/<slug>.md` is needed.
+   - The body stays ≤ 1 page; the Fields table and optional Technical notes & Test seams do not count toward the cap.
 4. `read` never improves the source: wording, limits and messages are reproduced verbatim with their section;
    what the source does not say goes to Open questions (rule 12), never filled in from habit or from the code.
 5. The SRS ends with `## Acceptance`: Given/When/Then rows, ≤ 8, one per behaviour that must hold.

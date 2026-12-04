@@ -1,0 +1,5 @@
+interface:
+  display_name: "BA Design"
+  short_description: "Write architecture, data model, API deltas, test seams and ADRs."
+policy:
+  allow_implicit_invocation: false

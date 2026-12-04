@@ -109,6 +109,15 @@ data, `version`.
 | --- | --- | --- | --- |
 | 1 | `<Entity>` in `DRAFT`, actor `SUBMITTER` | submit | status `PENDING_APPROVAL`, audit `<ENTITY>_SUBMITTED` |
 
+## Technical notes & Test seams
+
+> Optional — include only for M / single-module CRUD that skips a separate `.howl/ba/design/<slug>.md`; delete for L features that have a design doc.
+
+- **Tables / columns**: `<table>` (`<col>` type/constraint, ...) — exact names for dev and tester.
+- **Error codes**: `<status>` `<condition>` (per repo conventions).
+- **Test seams**: `<Flow>` → `<highest seam>` · real locally: `<DB/...>` · mocked: `<external only>` · catches / misses: `<one line>`.
+- **Post-deploy check**: `<one ordered verify command or smoke call>`.
+
 ## 11. Open questions
 
 > Decisions only (facts are looked up first); the PM asks them at Gate 1.

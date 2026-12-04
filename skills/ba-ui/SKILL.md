@@ -1,6 +1,7 @@
 ---
 name: ba-ui
-description: 'BA role: sole writer of `.howl/ba/DESIGN.md`, the UI source of truth (tokens, components, state matrix, screens), grown one screen at a time from what the code or mockups already use. Use when a screen is added, a token or component is missing, existing UI needs capturing, or when asked "DESIGN.md", "design system", "token", "thêm màn hình", "add screen", "UI spec". Not for: architecture or API (ba-design), UI code (dev-implement).'
+description: 'Sole writer of .howl/ba/DESIGN.md UI source of truth (tokens, components, state matrix, screens).'
+disable-model-invocation: true
 argument-hint: "design init | add-screen <name> <slot> <components...> | set <section>.<key> <value> | sync <path|mockup|brief>"
 ---
 
@@ -27,7 +28,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 - **Input**:
   - the SRS `.howl/ba/srs/<slug>.md` — screens, slots and `loading | empty | error | saving` states;
   - the existing `DESIGN.md`, the repo's style sources (CSS variables, theme files, component folders), mockups;
-  - `.howl/dev/project.md` when present (where UI code lives).
+  - `.howl/dev/project.md` and shared exploration notes (`context.md`) when present (where UI code and tokens live).
+  - Inside a `pm-orchestrate` / `pm-orca` run, runs in the same consolidated `BA-<slug>` brief alongside `ba-srs` (and `ba-design` when L).
 - **Output**: `<repo>/.howl/ba/DESIGN.md` only, shown as a diff before it is written; inside a `pm-orchestrate` run the
   additions are written at once as an uncommitted diff, approved at Gate 1 (rejected → revert that diff).
 

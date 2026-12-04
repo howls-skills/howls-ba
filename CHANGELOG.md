@@ -2,6 +2,26 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [4.0.0] - 2026-12-04
+
+### Added
+
+- `ba-srs`: hỗ trợ mục tuỳ chọn `## Technical notes & Test seams` ngay trong `.howl/ba/srs/<slug>.md` cho tính năng cỡ M / CRUD 1 module theo đúng layout sẵn có của repo (không cần viết file `design/<slug>.md` trùng lặp).
+- Hỗ trợ đọc ghi chú khám phá dùng chung `context.md` (do PM tạo ở Bước 0.5) trước khi tự mở thêm tệp nguồn.
+
+### Changed
+
+- **BREAKING:** đặt `disable-model-invocation: true` (+ `agents/openai.yaml`) cho `ba-design` và `ba-ui` để giảm always-loaded context load (PM gọi qua đường dẫn `file:` trong brief `BA-<slug>` hoặc người dùng gọi trực tiếp `/ba-design`, `/ba-ui`).
+- `ba-design`: cấm sao chép lại bảng Fields / Endpoints của SRS (chỉ trỏ về `SRS §3 / §8` và ghi phần chênh lệch kỹ thuật); bỏ qua file design riêng cho cỡ M / CRUD 1 module.
+- `ba-ui`: ghi nhận chạy gộp cùng một brief `BA-<slug>` trên pane `ba` (`agy` `auto-neon`).
+- Rút gọn `description` của `ba-srs` xuống ≤ 240 ký tự.
+
+## [3.1.1] - 2026-11-24
+
+### Changed
+
+- README: account agy gọi bằng `howl agy` thay cho `hag`.
+
 ## [3.1.0] - 2026-11-18
 
 Đợt hấp thu điểm mạnh từ bộ skill của Matt Pocock (sau benchmark N4 + N6 trên ecommune) và cô đọng: mỗi luật một chủ.

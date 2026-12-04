@@ -1,0 +1,5 @@
+interface:
+  display_name: "BA UI"
+  short_description: "Maintain .howl/ba/DESIGN.md UI tokens, components, state matrix and screens."
+policy:
+  allow_implicit_invocation: false
