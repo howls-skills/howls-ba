@@ -1,0 +1,173 @@
+<meta name="howl:title" content="{{TITLE}}">
+<meta name="howl:type" content="feature">
+<meta name="howl:size" content="M">
+<meta name="howl:created" content="{{DATE}}">
+<meta name="howl:status" content="draft">
+<!-- howl:type feature | bugfix | refactor | chore · howl:size S | M | L · howl:status draft | approved | in-progress | done
+     (change only with html-doc.mjs meta set). Body ≤ 1 page (Fields table excluded). Delete sections that do not
+     apply, every guidance comment and every unused figure once filled in. -->
+<h1>SRS: {{TITLE}}</h1>
+
+<p>Plain-language summary (2–3 sentences a non-technical reader understands): what this feature lets whom do, the
+outcome, and what is decided at Gate 1. Slug <code>{{SLUG}}</code>.</p>
+
+<h2>1. Intent</h2>
+
+<p>One complete sentence: who needs what, and why now — the user's words, not the implementation. Then ≤ 2
+sentences of context: what manual process or current behaviour it replaces.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  A([Actor opens screen]) --&gt; B[Fill the form]
+  B --&gt; C{Valid?}
+  C -- no --&gt; B
+  C -- yes --&gt; D[Submit] --&gt; E([PENDING_APPROVAL])
+</pre>
+<figcaption>Main use-case flow, step by step as the user sees it; the decision diamond is where the request can be
+refused.</figcaption>
+</figure>
+
+<h2>2. Boundaries</h2>
+
+<ul>
+<li><strong>Always</strong>: &lt;behaviour that must keep holding, e.g. existing permission gating unchanged&gt;</li>
+<li><strong>Ask first</strong>: &lt;changes that need a user decision before doing them&gt;</li>
+<li><strong>Never</strong>: &lt;explicitly out of scope, e.g. no schema change, no new navigation entry&gt;</li>
+<li><strong>Source</strong>: &lt;SRS §… / mockup / the user's words justifying every field, label or rule touched&gt;</li>
+</ul>
+
+<h2>Terms</h2>
+
+<!-- Only project-specific terms with synonyms in the sources or likely confusion; omit when empty. -->
+<table>
+<tr><th>Term</th><th>Definition</th><th>Avoid</th></tr>
+<tr><td><code>&lt;term&gt;</code></td><td>&lt;one line&gt;</td><td>&lt;synonyms never used&gt;</td></tr>
+</table>
+
+<h2>3. Entities</h2>
+
+<table>
+<tr><th>Entity</th><th>Description</th><th>Business key</th><th>Owner</th></tr>
+<tr><td><code>&lt;Entity&gt;</code></td><td>&lt;one line&gt;</td><td><code>code</code> + <code>year</code></td><td>&lt;module / service&gt;</td></tr>
+</table>
+
+<h3>Fields</h3>
+
+<!-- One row per field an interface carries. No row → no column, no DTO field, no form field. -->
+<table>
+<tr><th>Entity</th><th>Field</th><th>Type / length</th><th>Required</th><th>Source</th></tr>
+<tr><td><code>&lt;Entity&gt;</code></td><td><code>code</code></td><td>text 50</td><td>yes</td><td>SRS §2.1 #1</td></tr>
+</table>
+
+<h2>4. Lifecycle &amp; states</h2>
+
+<!-- Each aggregate has its own enum (one figure per aggregate); values from ba-srs/references/status-vocabulary.md. -->
+<figure>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --&gt; DRAFT
+  DRAFT --&gt; PENDING_APPROVAL: submit
+  PENDING_APPROVAL --&gt; RETURNED: return
+  PENDING_APPROVAL --&gt; APPROVED: approve
+  RETURNED --&gt; PENDING_APPROVAL: submit
+  APPROVED --&gt; [*]
+</pre>
+<figcaption>Lifecycle of <code>&lt;Entity&gt;</code>: each arrow is a transition of §5; <code>APPROVED</code> is
+final.</figcaption>
+</figure>
+
+<h2>5. Transitions</h2>
+
+<table>
+<tr><th>Action</th><th>From → to</th><th>Role</th><th>Required data</th><th>Audit event</th></tr>
+<tr><td><code>submit</code></td><td><code>DRAFT</code> | <code>RETURNED</code> → <code>PENDING_APPROVAL</code></td><td><code>SUBMITTER</code></td><td>≥ 1 item</td><td><code>&lt;ENTITY&gt;_SUBMITTED</code></td></tr>
+</table>
+
+<h2>6. Roles → capabilities</h2>
+
+<table>
+<tr><th>Action</th><th><code>VIEWER</code></th><th><code>EDITOR</code></th><th><code>SUBMITTER</code></th><th><code>REVIEWER</code></th><th><code>ADMIN</code></th></tr>
+<tr><td><code>VIEW</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td><code>EDIT</code></td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>✓</td></tr>
+</table>
+
+<p>Role mapping: &lt;project role/group → capability role&gt;. Data scope: &lt;per role&gt;. Each record returns
+<code>allowedActions</code> + <code>version</code>.</p>
+
+<h2>7. Audit events</h2>
+
+<p><code>&lt;ENTITY&gt;_SUBMITTED</code>, … — each records actor, timestamp, aggregate + ID, source/target state, reason,
+decision data, <code>version</code>.</p>
+
+<h2>8. Interfaces</h2>
+
+<!-- Keep only the kinds the project has; follow the repo's existing conventions. -->
+<h3>Endpoints</h3>
+
+<table>
+<tr><th>Method</th><th>Path</th><th>Behaviour</th><th>Errors</th></tr>
+<tr><td><code>GET</code></td><td><code>&lt;prefix&gt;/&lt;entity&gt;s</code></td><td>list; filter, paging, sort per repo convention</td><td>—</td></tr>
+<tr><td><code>POST</code></td><td><code>&lt;prefix&gt;/&lt;entity&gt;s/{id}/submit</code></td><td>→ <code>PENDING_APPROVAL</code></td><td>403, 404, 409 stale version</td></tr>
+</table>
+
+<h3>Screens</h3>
+
+<table>
+<tr><th>Screen</th><th>Slot</th><th>Shows</th><th>States</th></tr>
+<tr><td>Record list</td><td><code>page</code></td><td>filter, table, status chip</td><td>loading, empty, error</td></tr>
+</table>
+
+<!-- Only mockups or screenshots the user provided, copied into {{SLUG}}.assets/ next to this file; never a drawn
+     mock-up passed off as the product. -->
+<figure>
+<img src="{{SLUG}}.assets/&lt;mockup&gt;.png" alt="&lt;what the screen shows&gt;">
+<figcaption>Mockup of &lt;screen&gt; from &lt;source&gt;; &lt;what to notice&gt;.</figcaption>
+</figure>
+
+<h3>CLI commands</h3>
+
+<p><code>&lt;tool&gt; &lt;command&gt; [flags]</code> · exit codes.</p>
+
+<h3>Events</h3>
+
+<p><code>&lt;name&gt;</code> · producer · payload fields · consumers.</p>
+
+<h2>9. I/O matrix</h2>
+
+<table>
+<tr><th>Input (endpoint / screen action / command / event)</th><th>Role</th><th>Output (status / body / UI state)</th></tr>
+<tr><td><code>GET &lt;prefix&gt;/&lt;entity&gt;s/{id}</code> out of scope</td><td><code>VIEWER</code></td><td>not found, no data leaked</td></tr>
+</table>
+
+<h2>10. Acceptance</h2>
+
+<!-- ≤ 8 rows, each testable; tester-testcase (howls-tester) maps every row to ≥ 1 case. -->
+<table>
+<tr><th>#</th><th>Given</th><th>When</th><th>Then</th></tr>
+<tr><td>1</td><td><code>&lt;Entity&gt;</code> in <code>DRAFT</code>, actor <code>SUBMITTER</code></td><td>submit</td><td>status <code>PENDING_APPROVAL</code>, audit <code>&lt;ENTITY&gt;_SUBMITTED</code></td></tr>
+</table>
+
+<h2>Technical notes &amp; Test seams</h2>
+
+<!-- Optional — include only for M / single-module CRUD that skips a separate .howl/ba/design/{{SLUG}}.html;
+     delete for L features that have a design doc. -->
+<ul>
+<li><strong>Tables / columns</strong>: <code>&lt;table&gt;</code> (<code>&lt;col&gt;</code> type/constraint, …) — exact names for dev and tester.</li>
+<li><strong>Error codes</strong>: <code>&lt;status&gt;</code> &lt;condition&gt; (per repo conventions).</li>
+<li><strong>Test seams</strong>: &lt;Flow&gt; → <code>&lt;highest seam&gt;</code> · real locally: &lt;DB/…&gt; · mocked: &lt;external only&gt; · catches / misses: &lt;one line&gt;.</li>
+<li><strong>Post-deploy check</strong>: <code>&lt;one ordered verify command or smoke call&gt;</code>.</li>
+</ul>
+
+<h2>11. Open questions</h2>
+
+<!-- Decisions only (facts are looked up first); the PM asks them at Gate 1. Write "No open questions" when none remain. -->
+<ol>
+<li>&lt;question worded so "yes" accepts the recommendation&gt;? Recommended: &lt;answer&gt; — &lt;reason&gt;</li>
+</ol>
+
+<h2>Change log</h2>
+
+<table>
+<tr><th>Date</th><th>Section</th><th>Change</th><th>Reason</th></tr>
+</table>

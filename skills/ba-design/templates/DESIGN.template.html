@@ -1,0 +1,123 @@
+<meta name="howl:title" content="{{TITLE}}">
+<meta name="howl:srs" content=".howl/ba/srs/{{SLUG}}.html">
+<meta name="howl:created" content="{{DATE}}">
+<meta name="howl:status" content="draft">
+<!-- howl:status draft | approved | superseded (change only with html-doc.mjs meta set); howl:srs points at the
+     legacy .md when that is the SRS of this run. Decisions and pointers, never code. Delete sections that do not
+     apply, every guidance comment and every unused figure once filled in. -->
+<h1>Design: {{TITLE}}</h1>
+
+<p>Plain-language summary (2–3 sentences a non-technical reader understands): which parts of the system change,
+what data is added, and what is decided at Gate 1. Slug <code>{{SLUG}}</code>.</p>
+
+<h2>1. Layout</h2>
+
+<p>Existing | default | ADR-&lt;NNNN&gt;. One sentence on why.</p>
+
+<pre><code>&lt;project&gt;/                 # ≤ 25 lines, only the folders this feature touches or adds
+</code></pre>
+
+<h2>2. Layering</h2>
+
+<p><code>transport → application service → domain → storage</code>; one line per module this feature touches: its
+responsibility and what it must not do.</p>
+
+<figure>
+<pre class="mermaid">
+flowchart LR
+  UI[Screen / client] --&gt; API[transport: route]
+  API --&gt; SVC[application service]
+  SVC --&gt; DOM[domain]
+  SVC --&gt; REPO[(storage)]
+</pre>
+<figcaption>Modules and layers this feature touches; arrows are the only allowed dependency direction.</figcaption>
+</figure>
+
+<h2>3. Data model</h2>
+
+<!-- Tester and dev read table and column names from here; a name missing here is asked of the BA, never guessed. -->
+<table>
+<tr><th>Table / collection</th><th>Column</th><th>Type</th><th>Null</th><th>Key / index</th><th>From SRS field</th></tr>
+<tr><td><code>&lt;table&gt;</code></td><td><code>&lt;column&gt;</code></td><td><code>varchar(50)</code></td><td>no</td><td>unique (<code>code</code>, <code>year</code>)</td><td><code>&lt;Entity&gt;.code</code></td></tr>
+</table>
+
+<p>Migrations: additive | destructive (ADR-&lt;NNNN&gt;).</p>
+
+<figure>
+<pre class="mermaid">
+erDiagram
+  PARENT ||--o{ CHILD : has
+  PARENT {
+    bigint id PK
+    varchar code UK
+  }
+  CHILD {
+    bigint id PK
+    bigint parent_id FK
+  }
+</pre>
+<figcaption>Tables and their relations; read it as "one <code>PARENT</code> has many <code>CHILD</code>
+rows".</figcaption>
+</figure>
+
+<h2>4. API contract</h2>
+
+<!-- HTTP shown. Keep only the interface kinds the SRS lists: a CLI uses Command | Flags | Output | Exit codes,
+     an event Name | Producer | Payload | Consumers. -->
+<table>
+<tr><th>Method</th><th>Path</th><th>Query</th><th>Body</th><th>Success</th><th>Errors</th></tr>
+<tr><td><code>POST</code></td><td><code>&lt;prefix&gt;/&lt;resources&gt;/{id}/submit</code></td><td>—</td><td><code>{ version }</code></td><td><code>200</code> record + <code>allowedActions</code></td><td>403, 404, 409, 422</td></tr>
+</table>
+
+<p>Error body: <code>code</code>, <code>message</code>, correlation id. Codes follow the repo, else
+<code>references/module-architecture.md</code>.</p>
+
+<figure>
+<pre class="mermaid">
+sequenceDiagram
+  actor U as User
+  participant API as API
+  participant SVC as Service
+  participant DB as Database
+  U-&gt;&gt;API: POST /{id}/submit {version}
+  API-&gt;&gt;SVC: submit(id, version)
+  SVC-&gt;&gt;DB: update status, insert audit
+  DB--&gt;&gt;SVC: ok
+  SVC--&gt;&gt;API: record + allowedActions
+  API--&gt;&gt;U: 200
+</pre>
+<figcaption>Path of the key API call across components; the service checks the role and the version before it
+writes.</figcaption>
+</figure>
+
+<h2>Test seams</h2>
+
+<!-- Per user-visible flow, the highest seam a test can drive; aim for one per flow. Dev tests only at these seams. -->
+<table>
+<tr><th>Flow</th><th>Seam</th><th>Real locally</th><th>Mocked (outside the system only)</th><th>Catches / misses</th></tr>
+<tr><td>Submit</td><td><code>POST …/{id}/submit</code> through the real guard chain</td><td>DB</td><td>mail provider</td><td>auth, transition, audit / UI</td></tr>
+</table>
+
+<h2>5. Decisions</h2>
+
+<ul>
+<li>ADR-&lt;NNNN&gt; <code>&lt;title&gt;</code> · <code>Proposed</code> — &lt;one line&gt;. (or: none — every choice is the repo's default)</li>
+</ul>
+
+<h2>6. Post-deploy verification</h2>
+
+<ol>
+<li>&lt;Ordered checks, stop at the first failure — see <code>references/module-architecture.md</code>.&gt;</li>
+</ol>
+
+<h2>7. Open decisions</h2>
+
+<ol>
+<li>&lt;question worded so "yes" accepts the recommendation&gt;? Recommended: &lt;answer&gt; — &lt;reason&gt;</li>
+</ol>
+
+<h2>Change log</h2>
+
+<table>
+<tr><th>Date</th><th>Section</th><th>Change</th><th>Reason</th></tr>
+</table>

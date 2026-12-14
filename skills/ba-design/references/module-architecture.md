@@ -91,10 +91,10 @@ real trade-off. Situations where such decisions hide (a candidate, not an automa
 5. A breaking change to a released API contract, or a destructive data migration.
 6. Deliberately departing from a convention `.howl/dev/project.md` records.
 
-An ADR may be 1–3 sentences; [../templates/ADR.template.md](../templates/ADR.template.md) sections are used only
-when they carry weight. File `.howl/ba/adr/NNNN-<slug>.md`, `NNNN` = next free 4-digit number, written before
-implementing. Status starts `Proposed`; only the user moves it to `Accepted`. Never edit an accepted ADR —
-supersede it.
+An ADR may be 1–3 sentences; [../templates/ADR.template.html](../templates/ADR.template.html) sections are used
+only when they carry weight. File `.howl/ba/adr/NNNN-<slug>.html`, `NNNN` = next free 4-digit number (legacy
+`.md` ADRs count), written before implementing. Status starts `Proposed`; only the user moves it to `Accepted`.
+Never edit an accepted ADR — supersede it.
 
 ## Scalability and operations
 

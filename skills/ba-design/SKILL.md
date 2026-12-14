@@ -1,6 +1,6 @@
 ---
 name: ba-design
-description: 'Write architecture/data/API design doc at .howl/ba/design/<slug>.md and ADRs at .howl/ba/adr/.'
+description: 'Write architecture/data/API design doc at .howl/ba/design/<slug>.html and ADRs at .howl/ba/adr/.'
 disable-model-invocation: true
 argument-hint: "design <slug> | adr <title>"
 ---
@@ -13,31 +13,39 @@ is written. Output is decisions and pointers, never code. Who edits and who read
 Project overrides: if `.claude/skills/ba-design-x-*/SKILL.md` exists in the project, read it first; its rules
 win over this file (naming: see pm-evolve (howls-pm) references/constitution.md).
 
+`<lib>` = `../howls-lib/scripts/` beside this skill (`HOWLS_LIB` overrides); requires the howls-lib skill installed.
+
 ## Input / Output
 
 - **Input**:
-  - the SRS `.howl/ba/srs/<slug>.md` (entities, lifecycles, roles, screens, endpoints); otherwise the user's
-    requirement;
+  - the SRS `.howl/ba/srs/<slug>.html`, or a legacy `.md` of an older run read as is (entities, lifecycles, roles,
+    screens, endpoints); otherwise the user's requirement;
   - `.howl/dev/project.md` when present (the layout already in use) — missing on an existing repo → ask for
     `dev-codemap` (howls-dev) first; not installed or skipped by the PM → read only what the feature touches and
     say so in the Done report;
   - stack signals detected from the repo (manifests, `CLAUDE.md` / `AGENTS.md`).
   - An S change, or an M / single-module CRUD feature that follows the existing repo layout with no ADR or complex
-    state machine, needs no separate design file — put `## Technical notes & Test seams` inline in the SRS instead.
+    state machine, needs no separate design file — put a Technical notes & Test seams section inline in the SRS
+    instead.
   - Read `context.md` (when provided by the PM) before opening extra source files.
 - **Output** (standalone: shown before written; inside a `pm-orchestrate` run: written at once with
-  `status: draft`, approved at Gate 1):
-  1. `.howl/ba/design/<slug>.md` per [templates/DESIGN.template.md](templates/DESIGN.template.md): layout +
+  `howl:status` `draft`, approved at Gate 1); HTML pages created with `node <lib>/html-doc.mjs new <template>
+  <dest> SLUG=<slug> TITLE=<title> DATE=<today> [NNNN=<n>] --lang <DOC_LANG> --apply`, then filled in, per
+  [html-doc.md](../howls-lib/references/html-doc.md):
+  1. `.howl/ba/design/<slug>.html` per [templates/DESIGN.template.html](templates/DESIGN.template.html): layout +
      directory tree (≤ 25 lines), layering, data model, API table, test seams, decisions, post-deploy checklist;
-  2. an ADR at `.howl/ba/adr/NNNN-<slug>.md` when the ADR test passes (rule 9).
+     figures: a module/layer `flowchart`, an `erDiagram`, a `sequenceDiagram` per key API call;
+  2. an ADR at `.howl/ba/adr/NNNN-<slug>.html` per [templates/ADR.template.html](templates/ADR.template.html)
+     when the ADR test passes (rule 9).
 
 ## References to load
 
 | Situation | File |
 | --- | --- |
 | Layout choice, directory tree, layering, API conventions, error codes, ADR test, scalability, post-deploy chain | [references/module-architecture.md](references/module-architecture.md) |
-| Writing the design document | [templates/DESIGN.template.md](templates/DESIGN.template.md) |
-| Writing an ADR | [templates/ADR.template.md](templates/ADR.template.md) |
+| Writing the design document | [templates/DESIGN.template.html](templates/DESIGN.template.html) |
+| Writing an ADR | [templates/ADR.template.html](templates/ADR.template.html) |
+| Page structure, figures, meta | [html-doc.md](../howls-lib/references/html-doc.md) |
 
 ## Rules
 

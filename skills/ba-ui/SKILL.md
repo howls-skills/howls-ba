@@ -26,7 +26,8 @@ win over this file (naming: see pm-evolve (howls-pm) references/constitution.md)
 ## Input / Output
 
 - **Input**:
-  - the SRS `.howl/ba/srs/<slug>.md` — screens, slots and `loading | empty | error | saving` states;
+  - the SRS `.howl/ba/srs/<slug>.html` (legacy `.md` read as is) — screens, slots and
+    `loading | empty | error | saving` states;
   - the existing `DESIGN.md`, the repo's style sources (CSS variables, theme files, component folders), mockups;
   - `.howl/dev/project.md` and shared exploration notes (`context.md`) when present (where UI code and tokens live).
   - Inside a `pm-orchestrate` / `pm-orca` run, runs in the same consolidated `BA-<slug>` brief alongside `ba-srs` (and `ba-design` when L).

@@ -2,6 +2,20 @@
 
 Format theo [Keep a Changelog](https://keepachangelog.com), version theo [Semantic Versioning](https://semver.org).
 
+## [5.0.0] - 2026-12-15
+
+### Changed
+
+- **BREAKING:** `ba-srs` ghi SRS ra `.howl/ba/srs/<slug>.html` thay cho `.md`. Trang có đoạn tóm tắt dễ hiểu cho người không làm kỹ thuật, sơ đồ luồng use case chính (`flowchart`), sơ đồ vòng đời cho từng thực thể (`stateDiagram-v2`) và chỗ đặt mockup người dùng đưa trong `<slug>.assets/`.
+- **BREAKING:** `ba-design` ghi tài liệu thiết kế ra `.howl/ba/design/<slug>.html` (sơ đồ module và tầng, `erDiagram`, `sequenceDiagram` cho API chính) và ADR ra `.howl/ba/adr/NNNN-<slug>.html`.
+- **BREAKING:** frontmatter YAML của SRS và design (`title`, `type`, `size`, `created`, `status`, `srs`) chuyển thành thẻ `<meta name="howl:<key>">` trong `<head>`, đọc và ghi bằng `html-doc.mjs meta get|set` của howls-lib.
+- Trang HTML được tạo bằng `html-doc.mjs new` và theo quy tắc `references/html-doc.md` của howls-lib, nên hai skill cần cài howls-lib.
+- `ba-design`, `ba-ui` đọc SRS dạng `.html`; file `.md` của run cũ vẫn được đọc và sửa như trước.
+
+### Removed
+
+- Template `SRS.template.md`, `DESIGN.template.md` (của `ba-design`), `ADR.template.md`; thay bằng bản `.template.html` tương ứng. `DESIGN.md` của `ba-ui` vẫn là Markdown.
+
 ## [4.0.0] - 2026-12-04
 
 ### Added
